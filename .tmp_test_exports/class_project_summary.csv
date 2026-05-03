@@ -1,0 +1,8 @@
+algorithm,feasibility_rate,mean_objective,mean_runtime,mean_unmet_requirements,where_performs_best
+firefly,1.0,481.875,0.14384092500404222,0.0,No scenario wins in current run
+genetic_algorithm,1.0,481.875,0.11078714999894146,0.0,No scenario wins in current run
+greedy,1.0,481.875,3.824999657808803e-05,0.0,No scenario wins in current run
+hybrid,1.0,481.875,0.0021047000045655295,0.0,No scenario wins in current run
+micro_ga,1.0,481.875,0.00843667499430012,0.0,No scenario wins in current run
+milp,1.0,481.875,0.030358899995917454,0.0,No scenario wins in current run
+simulated_annealing,1.0,481.875,0.007849800007534213,0.0,No scenario wins in current run

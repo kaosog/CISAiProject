@@ -1,0 +1,6 @@
+algorithm,mean_objective,mean_objective_variance,mean_runtime,mean_runtime_variance
+firefly,481.875,0.0,0.14384092500404222,0.0
+genetic_algorithm,481.875,0.0,0.11078714999894146,0.0
+hybrid,481.875,0.0,0.0021047000045655295,0.0
+micro_ga,481.875,0.0,0.00843667499430012,0.0
+simulated_annealing,481.875,0.0,0.007849800007534213,0.0

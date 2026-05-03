@@ -1,0 +1,29 @@
+case_id,title,tags,best_algorithm,best_objective_score,best_feasibility_rate
+G1,Prerequisite Chain,"golden,prerequisite","tie:firefly,genetic_algorithm,greedy,hybrid,micro_ga,milp,simulated_annealing",624.0,1.0
+G2,Fall/Spring Dependency,"golden,term-availability","tie:firefly,genetic_algorithm,greedy,hybrid,micro_ga,milp,simulated_annealing",624.0,1.0
+G3,Section-Time Preference,"golden,preference,section","tie:firefly,genetic_algorithm,greedy,hybrid,micro_ga,milp,simulated_annealing",255.5,1.0
+G4,Near Graduation,"golden,near-graduation","tie:firefly,genetic_algorithm,greedy,hybrid,micro_ga,milp,simulated_annealing",424.0,1.0
+G5,Impossible Case,"golden,infeasible","tie:firefly,genetic_algorithm,greedy,hybrid,micro_ga,milp,simulated_annealing",-807.0,0.0
+G6,Multiple Feasible Schedules,"golden,tradeoff","tie:firefly,genetic_algorithm,greedy,hybrid,micro_ga,milp,simulated_annealing",-742.1111,0.0
+G7,Fastest Graduation vs Time Preference,"golden,tradeoff,sensitivity","tie:firefly,genetic_algorithm,micro_ga,simulated_annealing",547.4333,1.0
+G8,Fewer Campus Days vs Section Availability,"golden,tradeoff,days","tie:firefly,genetic_algorithm,hybrid,micro_ga,simulated_annealing",521.6,1.0
+S1,Tight Credit Caps,"stress,credits","tie:firefly,genetic_algorithm,greedy,hybrid,micro_ga,milp,simulated_annealing",-1057.0,0.0
+S2,Heavy Prerequisite Chain,"stress,chain","tie:firefly,genetic_algorithm,greedy,hybrid,micro_ga,milp,simulated_annealing",92.4541,0.0
+S3,Near-Infeasible Conflict Set,"stress,conflict","tie:firefly,genetic_algorithm,hybrid,micro_ga,simulated_annealing",-66.2889,0.0
+S4,Balanced Workload vs Shortest Completion,"stress,tradeoff","tie:firefly,genetic_algorithm,micro_ga,milp,simulated_annealing",31.375,0.0
+S5,Dense Section Portfolio,"stress,high-choice,tradeoff","tie:firefly,genetic_algorithm,greedy,hybrid,micro_ga,milp,simulated_annealing",-513.1778,0.0
+S6,Graduation Speed vs Compactness,"stress,high-choice,tradeoff",milp,976.95,1.0
+S7,Day Clustering vs Gap Minimization,"stress,high-choice,gaps","tie:firefly,genetic_algorithm,greedy,hybrid,micro_ga,milp,simulated_annealing",-153.8333,0.0
+A1,Sensitivity: Weight Shift,"sensitivity,weights","tie:firefly,genetic_algorithm,micro_ga,simulated_annealing",538.1,1.0
+A2,Sensitivity: Credit Limit Shift,"sensitivity,credits","tie:firefly,genetic_algorithm,greedy,hybrid,micro_ga,milp,simulated_annealing",-1057.0,0.0
+A3,Sensitivity: Tighter Availability,"sensitivity,availability","tie:firefly,genetic_algorithm,greedy,hybrid,micro_ga,milp,simulated_annealing",-152.5,0.0
+D1,Discriminating Local Choice Trap,"discriminating,greedy-trap,conflict","tie:firefly,genetic_algorithm,greedy,hybrid,micro_ga,milp,simulated_annealing",-197.5556,0.0
+D2,Discriminating Preference-Heavy Portfolio,"discriminating,preference-heavy,sensitivity",milp,954.6667,1.0
+D3,Discriminating Dense Conflict Portfolio,"discriminating,high-choice,stochastic","tie:firefly,genetic_algorithm,greedy,hybrid,micro_ga,milp,simulated_annealing",133.8333,0.0
+F1,Full CSCI Major Horizon,"full-major,catalog,multi-semester,csci-only",genetic_algorithm,3511.5467,1.0
+F2,Full CSCI Transfer Profile,"full-major,transfer,catalog,csci-only","tie:firefly,genetic_algorithm,micro_ga",3602.1615,1.0
+F3,Full CSCI Part-Time Profile,"full-major,part-time,catalog,csci-only","tie:firefly,genetic_algorithm,greedy,hybrid,micro_ga,milp,simulated_annealing",3584.031,1.0
+F4,Full CSCI Evening Preference Profile,"full-major,evening,preference,csci-only","tie:firefly,genetic_algorithm,hybrid,simulated_annealing",3624.1,1.0
+F5,Full CSCI Tight-Credit Profile,"full-major,tight-credit,catalog,csci-only",genetic_algorithm,3516.7533,1.0
+F6,Full CSCI Senior Completion Profile,"full-major,senior,near-completion,csci-only","tie:firefly,genetic_algorithm,micro_ga,simulated_annealing",3569.9212,1.0
+F7,Full CSCI Alternate Electives Profile,"full-major,alternate-electives,catalog,csci-only","tie:firefly,genetic_algorithm,hybrid",3667.3273,1.0

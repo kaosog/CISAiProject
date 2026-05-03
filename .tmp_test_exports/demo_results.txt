@@ -1,0 +1,127 @@
+Workbook Summary
+- Sheets: Enrollment Report, Required CS Split
+- Enrollment Report: 1806 rows x 15 cols | headers: subject, number, section, title, time_begin, time_end, days, date_begin, date_end, credit, enrolled
+- Required CS Split: 15 rows x 10 cols | headers: Subject, Nbr, Title, Credits, Found in Original Schedule, Assigned Term, Meeting Days, Time Begin, Time End, Notes
+- Enrollment Report uses a multi-row visual header; normalized section data begins at row 10 in the workbook.
+- Required CS Split includes placeholder fall offerings for some required courses that were absent in the original report.
+- Prerequisites are not present in the workbook and are supplied in planner.config.DEFAULT_PREREQUISITES.
+
+Algorithms
+- greedy: baseline | greedy
+- genetic_algorithm: literature | ga
+- micro_ga: literature | micro-ga
+- firefly: literature | firefly
+- milp: literature | milp
+- hybrid: hybrid | hybrid
+- simulated_annealing: extra | sa
+
+Scenario Results
+- G1: Prerequisite Chain
+  Description: A must precede two dependent courses.
+  Expected: 231 first, then 242/340.
+  Interpretation: Manual verification case for prerequisite ordering.
+  firefly: feasibility_rate=1.00, objective=624.00, soft=624.00, semesters=2.00, runtime=0.1556s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+  genetic_algorithm: feasibility_rate=1.00, objective=624.00, soft=624.00, semesters=2.00, runtime=0.1346s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+  greedy: feasibility_rate=1.00, objective=624.00, soft=624.00, semesters=2.00, runtime=0.0001s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+  hybrid: feasibility_rate=1.00, objective=624.00, soft=624.00, semesters=2.00, runtime=0.0021s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+  micro_ga: feasibility_rate=1.00, objective=624.00, soft=624.00, semesters=2.00, runtime=0.0093s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+  milp: feasibility_rate=1.00, objective=624.00, soft=624.00, semesters=2.00, runtime=0.0461s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+  simulated_annealing: feasibility_rate=1.00, objective=624.00, soft=624.00, semesters=2.00, runtime=0.0085s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+- G2: Fall/Spring Dependency
+  Description: Spring-only then Fall-only then Spring-only dependency chain.
+  Expected: 242 in Spring 2026, 355 in Fall 2026, 370 in Spring 2027.
+  Interpretation: Checks term-availability enforcement across alternating semesters.
+  firefly: feasibility_rate=1.00, objective=624.00, soft=624.00, semesters=3.00, runtime=0.2084s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+  genetic_algorithm: feasibility_rate=1.00, objective=624.00, soft=624.00, semesters=3.00, runtime=0.1446s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+  greedy: feasibility_rate=1.00, objective=624.00, soft=624.00, semesters=3.00, runtime=0.0000s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+  hybrid: feasibility_rate=1.00, objective=624.00, soft=624.00, semesters=3.00, runtime=0.0029s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+  micro_ga: feasibility_rate=1.00, objective=624.00, soft=624.00, semesters=3.00, runtime=0.0108s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+  milp: feasibility_rate=1.00, objective=624.00, soft=624.00, semesters=3.00, runtime=0.0272s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+  simulated_annealing: feasibility_rate=1.00, objective=624.00, soft=624.00, semesters=3.00, runtime=0.0103s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+- G3: Section-Time Preference
+  Description: Two sections exist; one is later and should be preferred.
+  Expected: Choose 476 section 002 at 6:30 PM.
+  Interpretation: Validates section-level preference handling.
+  firefly: feasibility_rate=1.00, objective=255.50, soft=255.50, semesters=1.00, runtime=0.0848s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=200.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; preferred_time_of_day=31.50
+  genetic_algorithm: feasibility_rate=1.00, objective=255.50, soft=255.50, semesters=1.00, runtime=0.0697s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=200.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; preferred_time_of_day=31.50
+  greedy: feasibility_rate=1.00, objective=255.50, soft=255.50, semesters=1.00, runtime=0.0000s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=200.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; preferred_time_of_day=31.50
+  hybrid: feasibility_rate=1.00, objective=255.50, soft=255.50, semesters=1.00, runtime=0.0015s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=200.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; preferred_time_of_day=31.50
+  micro_ga: feasibility_rate=1.00, objective=255.50, soft=255.50, semesters=1.00, runtime=0.0059s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=200.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; preferred_time_of_day=31.50
+  milp: feasibility_rate=1.00, objective=255.50, soft=255.50, semesters=1.00, runtime=0.0243s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=200.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; preferred_time_of_day=31.50
+  simulated_annealing: feasibility_rate=1.00, objective=255.50, soft=255.50, semesters=1.00, runtime=0.0050s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=200.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; preferred_time_of_day=31.50
+- G4: Near Graduation
+  Description: Only two courses remain with an obvious shortest path.
+  Expected: 475 then 476 in two terms.
+  Interpretation: Should expose whether planners preserve the shortest valid completion path.
+  firefly: feasibility_rate=1.00, objective=424.00, soft=424.00, semesters=2.00, runtime=0.1266s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+  genetic_algorithm: feasibility_rate=1.00, objective=424.00, soft=424.00, semesters=2.00, runtime=0.0943s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+  greedy: feasibility_rate=1.00, objective=424.00, soft=424.00, semesters=2.00, runtime=0.0000s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+  hybrid: feasibility_rate=1.00, objective=424.00, soft=424.00, semesters=2.00, runtime=0.0019s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+  micro_ga: feasibility_rate=1.00, objective=424.00, soft=424.00, semesters=2.00, runtime=0.0078s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+  milp: feasibility_rate=1.00, objective=424.00, soft=424.00, semesters=2.00, runtime=0.0239s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+  simulated_annealing: feasibility_rate=1.00, objective=424.00, soft=424.00, semesters=2.00, runtime=0.0076s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+
+Aggregate Summary
+- firefly: feasibility_rate=1.000, avg_semesters_to_completion=2.000, avg_runtime=0.144, avg_soft_score=481.875, avg_objective_score=481.875, avg_unmet_requirements=0.000, avg_hard_violations=0.000, avg_empty_semesters=0.000
+- genetic_algorithm: feasibility_rate=1.000, avg_semesters_to_completion=2.000, avg_runtime=0.111, avg_soft_score=481.875, avg_objective_score=481.875, avg_unmet_requirements=0.000, avg_hard_violations=0.000, avg_empty_semesters=0.000
+- greedy: feasibility_rate=1.000, avg_semesters_to_completion=2.000, avg_runtime=0.000, avg_soft_score=481.875, avg_objective_score=481.875, avg_unmet_requirements=0.000, avg_hard_violations=0.000, avg_empty_semesters=0.000
+- hybrid: feasibility_rate=1.000, avg_semesters_to_completion=2.000, avg_runtime=0.002, avg_soft_score=481.875, avg_objective_score=481.875, avg_unmet_requirements=0.000, avg_hard_violations=0.000, avg_empty_semesters=0.000
+- micro_ga: feasibility_rate=1.000, avg_semesters_to_completion=2.000, avg_runtime=0.008, avg_soft_score=481.875, avg_objective_score=481.875, avg_unmet_requirements=0.000, avg_hard_violations=0.000, avg_empty_semesters=0.000
+- milp: feasibility_rate=1.000, avg_semesters_to_completion=2.000, avg_runtime=0.030, avg_soft_score=481.875, avg_objective_score=481.875, avg_unmet_requirements=0.000, avg_hard_violations=0.000, avg_empty_semesters=0.000
+- simulated_annealing: feasibility_rate=1.000, avg_semesters_to_completion=2.000, avg_runtime=0.008, avg_soft_score=481.875, avg_objective_score=481.875, avg_unmet_requirements=0.000, avg_hard_violations=0.000, avg_empty_semesters=0.000
+
+Pairwise Comparison
+- firefly vs genetic_algorithm: 0 / 0 wins, ties=4
+- firefly vs greedy: 0 / 0 wins, ties=4
+- firefly vs hybrid: 0 / 0 wins, ties=4
+- firefly vs micro_ga: 0 / 0 wins, ties=4
+- firefly vs milp: 0 / 0 wins, ties=4
+- firefly vs simulated_annealing: 0 / 0 wins, ties=4
+- genetic_algorithm vs greedy: 0 / 0 wins, ties=4
+- genetic_algorithm vs hybrid: 0 / 0 wins, ties=4
+- genetic_algorithm vs micro_ga: 0 / 0 wins, ties=4
+- genetic_algorithm vs milp: 0 / 0 wins, ties=4
+- genetic_algorithm vs simulated_annealing: 0 / 0 wins, ties=4
+- greedy vs hybrid: 0 / 0 wins, ties=4
+- greedy vs micro_ga: 0 / 0 wins, ties=4
+- greedy vs milp: 0 / 0 wins, ties=4
+- greedy vs simulated_annealing: 0 / 0 wins, ties=4
+- hybrid vs micro_ga: 0 / 0 wins, ties=4
+- hybrid vs milp: 0 / 0 wins, ties=4
+- hybrid vs simulated_annealing: 0 / 0 wins, ties=4
+- micro_ga vs milp: 0 / 0 wins, ties=4
+- micro_ga vs simulated_annealing: 0 / 0 wins, ties=4
+- milp vs simulated_annealing: 0 / 0 wins, ties=4
+
+Family-Level Comparison
+- deterministic_greedy: objective=481.875, runtime=0.0000s, scenario_wins=0, scenario_ties=4
+- exact_milp: objective=481.875, runtime=0.0304s, scenario_wins=0, scenario_ties=4
+- metaheuristic_shared_decoder: objective=481.875, runtime=0.1108s, scenario_wins=0, scenario_ties=4

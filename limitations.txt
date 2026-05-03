@@ -1,0 +1,6 @@
+Limitations
+The workbook contains a narrow CS-focused offering set with limited natural section diversity, so several discriminating scenarios rely on documented synthetic augmentation of workbook-derived courses.
+Prerequisites are assumed rather than encoded in the workbook itself.
+Several stochastic metaheuristics still cluster on average quality because they share the same underlying candidate encoding and decoder, even after the final refinement pass.
+The MILP model is a restricted student-planning formulation rather than a full institutional timetabling model.
+The current evidence is strongest for comparing greedy, MILP, and the broader metaheuristic family, and weaker for claiming strong differences among all population-based methods.

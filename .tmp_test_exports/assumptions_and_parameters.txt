@@ -1,0 +1,33 @@
+Assumptions
+- The workbook's 'Enrollment Report' is treated as the authoritative section/offering source.
+- The workbook's 'Required CS Split' is treated as the prototype's core degree requirement list.
+- Missing prerequisite data is supplied explicitly in configuration to support research experiments.
+- Rows without meeting times are treated as asynchronous and conflict-free unless a scenario overrides them.
+- When an enrollment term has both numeric and non-numeric section codes for the same required course, numeric sections are treated as the primary schedulable options.
+- The planning horizon is built from the student's starting term forward, alternating Spring and Fall.
+- Placeholder offerings in 'Required CS Split' are added only when a required course is absent from the original report for that term.
+- Scenario files may add documented synthetic section or term variants derived from workbook courses to create discriminating research cases.
+- The prototype remains student-centered: only the single student's degree progression is optimized, not institution-wide room or instructor assignment.
+
+Workbook Summary
+- Sheets: Enrollment Report, Required CS Split
+- Enrollment Report: 1806 rows x 15 cols | headers: subject, number, section, title, time_begin, time_end, days, date_begin, date_end, credit, enrolled
+- Required CS Split: 15 rows x 10 cols | headers: Subject, Nbr, Title, Credits, Found in Original Schedule, Assigned Term, Meeting Days, Time Begin, Time End, Notes
+- Enrollment Report uses a multi-row visual header; normalized section data begins at row 10 in the workbook.
+- Required CS Split includes placeholder fall offerings for some required courses that were absent in the original report.
+- Prerequisites are not present in the workbook and are supplied in planner.config.DEFAULT_PREREQUISITES.
+
+Algorithms
+- greedy: baseline | greedy
+- genetic_algorithm: literature | ga
+- micro_ga: literature | micro-ga
+- firefly: literature | firefly
+- milp: literature | milp
+- hybrid: hybrid | hybrid
+- simulated_annealing: extra | sa
+
+Scenarios
+- G1: Prerequisite Chain | tags=golden,prerequisite | trials=1
+- G2: Fall/Spring Dependency | tags=golden,term-availability | trials=1
+- G3: Section-Time Preference | tags=golden,preference,section | trials=1
+- G4: Near Graduation | tags=golden,near-graduation | trials=1

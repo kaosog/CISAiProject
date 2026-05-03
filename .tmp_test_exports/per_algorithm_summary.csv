@@ -1,0 +1,8 @@
+algorithm,feasibility_rate,avg_semesters_to_completion,avg_runtime,avg_soft_score,avg_objective_score,avg_unmet_requirements,avg_hard_violations,avg_empty_semesters
+firefly,1.0,2.0,0.14384092500404222,481.875,481.875,0.0,0.0,0.0
+genetic_algorithm,1.0,2.0,0.11078714999894146,481.875,481.875,0.0,0.0,0.0
+greedy,1.0,2.0,3.824999657808803e-05,481.875,481.875,0.0,0.0,0.0
+hybrid,1.0,2.0,0.0021047000045655295,481.875,481.875,0.0,0.0,0.0
+micro_ga,1.0,2.0,0.00843667499430012,481.875,481.875,0.0,0.0,0.0
+milp,1.0,2.0,0.030358899995917454,481.875,481.875,0.0,0.0,0.0
+simulated_annealing,1.0,2.0,0.007849800007534213,481.875,481.875,0.0,0.0,0.0

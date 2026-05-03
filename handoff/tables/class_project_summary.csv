@@ -1,0 +1,8 @@
+algorithm,feasibility_rate,mean_objective,mean_runtime,mean_unmet_requirements,where_performs_best
+firefly,0.5714285714285714,923.7770357142857,0.459573920162965,0.6785714285714286,No scenario wins in current run
+genetic_algorithm,0.5714285714285714,923.777925,0.32627811930913975,0.6785714285714286,"2 wins | full-major,catalog,multi-semester,csci-only; full-major,tight-credit,catalog,csci-only"
+greedy,0.5357142857142857,863.3367357142857,8.353928543718731e-05,0.75,No scenario wins in current run
+hybrid,0.5714285714285714,923.5183154081633,0.005472372778057957,0.6785714285714286,No scenario wins in current run
+micro_ga,0.5714285714285714,923.6374714285714,0.025347303109796424,0.6785714285714286,No scenario wins in current run
+milp,0.5357142857142857,888.3029142857142,0.02493857142820031,0.7142857142857143,"2 wins | discriminating,preference-heavy,sensitivity; stress,high-choice,tradeoff"
+simulated_annealing,0.5714285714285714,923.62252,0.024803844929670617,0.6785714285714286,No scenario wins in current run

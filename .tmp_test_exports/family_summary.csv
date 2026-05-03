@@ -1,0 +1,4 @@
+family,algorithms,mean_feasibility_rate,mean_objective,objective_ci95_low,objective_ci95_high,mean_runtime,mean_unmet_requirements,scenario_wins,scenario_ties
+deterministic_greedy,greedy,1.0,481.875,307.4880569920251,656.2619430079749,3.824999657808803e-05,0.0,0,4
+exact_milp,milp,1.0,481.875,307.4880569920251,656.2619430079749,0.030358899995917454,0.0,0,4
+metaheuristic_shared_decoder,"firefly,genetic_algorithm,hybrid,micro_ga,simulated_annealing",1.0,481.875,307.4880569920251,656.2619430079749,0.11078714999894146,0.0,0,4

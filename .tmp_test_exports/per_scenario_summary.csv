@@ -1,0 +1,5 @@
+case_id,title,tags,best_algorithm,best_objective_score,best_feasibility_rate
+G1,Prerequisite Chain,"golden,prerequisite","tie:firefly,genetic_algorithm,greedy,hybrid,micro_ga,milp,simulated_annealing",624.0,1.0
+G2,Fall/Spring Dependency,"golden,term-availability","tie:firefly,genetic_algorithm,greedy,hybrid,micro_ga,milp,simulated_annealing",624.0,1.0
+G3,Section-Time Preference,"golden,preference,section","tie:firefly,genetic_algorithm,greedy,hybrid,micro_ga,milp,simulated_annealing",255.5,1.0
+G4,Near Graduation,"golden,near-graduation","tie:firefly,genetic_algorithm,greedy,hybrid,micro_ga,milp,simulated_annealing",424.0,1.0

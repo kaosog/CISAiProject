@@ -1,0 +1,572 @@
+Workbook Summary
+- Sheets: Enrollment Report, Required CS Split
+- Enrollment Report: 1806 rows x 15 cols | headers: subject, number, section, title, time_begin, time_end, days, date_begin, date_end, credit, enrolled
+- Required CS Split: 15 rows x 10 cols | headers: Subject, Nbr, Title, Credits, Found in Original Schedule, Assigned Term, Meeting Days, Time Begin, Time End, Notes
+- Enrollment Report uses a multi-row visual header; normalized section data begins at row 10 in the workbook.
+- Required CS Split includes placeholder fall offerings for some required courses that were absent in the original report.
+- Prerequisites are not present in the workbook and are supplied in planner.config.DEFAULT_PREREQUISITES.
+
+Algorithms
+- greedy: Literature-inspired baseline | Deterministic prerequisite-first rule-based planner.
+- genetic_algorithm: Literature-inspired | Standard population GA with crossover and mutation.
+- micro_ga: Literature-inspired | Small-population GA with restart behavior.
+- firefly: Literature-inspired | Firefly-style movement toward brighter candidate schedules.
+- milp: Literature-inspired exact method | PuLP MILP with hard constraints modeled explicitly.
+- hybrid: Literature-inspired hybrid | Greedy-seeded local search refinement.
+- simulated_annealing: Additional baseline beyond the literature set | Simulated annealing over the shared candidate representation.
+
+Scenario Results
+- G1: Prerequisite Chain
+  Description: A must precede two dependent courses.
+  Expected: 231 first, then 242/340.
+  Interpretation: Manual verification case for prerequisite ordering.
+  firefly: feasibility_rate=1.00, objective=624.00, soft=624.00, semesters=2.00, runtime=0.1580s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+  genetic_algorithm: feasibility_rate=1.00, objective=624.00, soft=624.00, semesters=2.00, runtime=0.1243s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+  greedy: feasibility_rate=1.00, objective=624.00, soft=624.00, semesters=2.00, runtime=0.0001s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+  hybrid: feasibility_rate=1.00, objective=624.00, soft=624.00, semesters=2.00, runtime=0.0021s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+  micro_ga: feasibility_rate=1.00, objective=624.00, soft=624.00, semesters=2.00, runtime=0.0117s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+  milp: feasibility_rate=1.00, objective=624.00, soft=624.00, semesters=2.00, runtime=0.0234s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+  simulated_annealing: feasibility_rate=1.00, objective=624.00, soft=624.00, semesters=2.00, runtime=0.0084s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+- G2: Fall/Spring Dependency
+  Description: Spring-only then Fall-only then Spring-only dependency chain.
+  Expected: 242 in Spring 2026, 355 in Fall 2026, 370 in Spring 2027.
+  Interpretation: Checks term-availability enforcement across alternating semesters.
+  firefly: feasibility_rate=1.00, objective=624.00, soft=624.00, semesters=3.00, runtime=0.1833s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+  genetic_algorithm: feasibility_rate=1.00, objective=624.00, soft=624.00, semesters=3.00, runtime=0.1259s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+  greedy: feasibility_rate=1.00, objective=624.00, soft=624.00, semesters=3.00, runtime=0.0000s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+  hybrid: feasibility_rate=1.00, objective=624.00, soft=624.00, semesters=3.00, runtime=0.0024s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+  micro_ga: feasibility_rate=1.00, objective=624.00, soft=624.00, semesters=3.00, runtime=0.0101s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+  milp: feasibility_rate=1.00, objective=624.00, soft=624.00, semesters=3.00, runtime=0.0254s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+  simulated_annealing: feasibility_rate=1.00, objective=624.00, soft=624.00, semesters=3.00, runtime=0.0098s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+- G3: Section-Time Preference
+  Description: Two sections exist; one is later and should be preferred.
+  Expected: Choose 476 section 002 at 6:30 PM.
+  Interpretation: Validates section-level preference handling.
+  firefly: feasibility_rate=1.00, objective=255.50, soft=255.50, semesters=1.00, runtime=0.0854s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=200.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; preferred_time_of_day=31.50
+  genetic_algorithm: feasibility_rate=1.00, objective=255.50, soft=255.50, semesters=1.00, runtime=0.0709s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=200.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; preferred_time_of_day=31.50
+  greedy: feasibility_rate=1.00, objective=255.50, soft=255.50, semesters=1.00, runtime=0.0000s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=200.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; preferred_time_of_day=31.50
+  hybrid: feasibility_rate=1.00, objective=255.50, soft=255.50, semesters=1.00, runtime=0.0012s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=200.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; preferred_time_of_day=31.50
+  micro_ga: feasibility_rate=1.00, objective=255.50, soft=255.50, semesters=1.00, runtime=0.0057s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=200.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; preferred_time_of_day=31.50
+  milp: feasibility_rate=1.00, objective=255.50, soft=255.50, semesters=1.00, runtime=0.0218s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=200.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; preferred_time_of_day=31.50
+  simulated_annealing: feasibility_rate=1.00, objective=255.50, soft=255.50, semesters=1.00, runtime=0.0052s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=200.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; preferred_time_of_day=31.50
+- G4: Near Graduation
+  Description: Only two courses remain with an obvious shortest path.
+  Expected: 475 then 476 in two terms.
+  Interpretation: Should expose whether planners preserve the shortest valid completion path.
+  firefly: feasibility_rate=1.00, objective=424.00, soft=424.00, semesters=2.00, runtime=0.1270s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+  genetic_algorithm: feasibility_rate=1.00, objective=424.00, soft=424.00, semesters=2.00, runtime=0.0946s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+  greedy: feasibility_rate=1.00, objective=424.00, soft=424.00, semesters=2.00, runtime=0.0000s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+  hybrid: feasibility_rate=1.00, objective=424.00, soft=424.00, semesters=2.00, runtime=0.0019s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+  micro_ga: feasibility_rate=1.00, objective=424.00, soft=424.00, semesters=2.00, runtime=0.0077s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+  milp: feasibility_rate=1.00, objective=424.00, soft=424.00, semesters=2.00, runtime=0.0230s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+  simulated_annealing: feasibility_rate=1.00, objective=424.00, soft=424.00, semesters=2.00, runtime=0.0072s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=24.00
+- G5: Impossible Case
+  Description: Required course exists only outside the planning horizon.
+  Expected: Report infeasibility and leave 495 unmet.
+  Interpretation: Checks explicit infeasibility reporting.
+  firefly: feasibility_rate=0.00, objective=-807.00, soft=43.00, semesters=0.00, runtime=0.0728s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=0.00; empty_semester_penalty=-5.00; fastest_graduation=48.00
+  genetic_algorithm: feasibility_rate=0.00, objective=-807.00, soft=43.00, semesters=0.00, runtime=0.0556s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=0.00; empty_semester_penalty=-5.00; fastest_graduation=48.00
+  greedy: feasibility_rate=0.00, objective=-807.00, soft=43.00, semesters=0.00, runtime=0.0000s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=0.00; empty_semester_penalty=-5.00; fastest_graduation=48.00
+  hybrid: feasibility_rate=0.00, objective=-807.00, soft=43.00, semesters=0.00, runtime=0.0008s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=0.00; empty_semester_penalty=-5.00; fastest_graduation=48.00
+  micro_ga: feasibility_rate=0.00, objective=-807.00, soft=43.00, semesters=0.00, runtime=0.0044s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=0.00; empty_semester_penalty=-5.00; fastest_graduation=48.00
+  milp: feasibility_rate=0.00, objective=-807.00, soft=43.00, semesters=0.00, runtime=0.0201s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=0.00; empty_semester_penalty=-5.00; fastest_graduation=48.00
+    infeasibility: Unmet requirements: CSCI 495.
+  simulated_annealing: feasibility_rate=0.00, objective=-807.00, soft=43.00, semesters=0.00, runtime=0.0044s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=0.00; empty_semester_penalty=-5.00; fastest_graduation=48.00
+- G6: Multiple Feasible Schedules
+  Description: Several valid one-term plans exist, but one clusters classes on TR mornings with fewer gaps.
+  Expected: Prefer the compact TR schedule over the spread MW/TR schedule.
+  Interpretation: Separates algorithms that optimize beyond simple feasibility.
+  firefly: feasibility_rate=0.00, objective=-742.11, soft=457.89, semesters=1.00, runtime=0.1582s, unmet=2.00, hard_violations=0.00
+    preference_breakdown: compact_schedule=70.89; completion_bonus=200.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; fewer_days_on_campus=36.00; minimize_gaps=56.00; preferred_days=50.00; preferred_time_of_day=21.00
+  genetic_algorithm: feasibility_rate=0.00, objective=-742.11, soft=457.89, semesters=1.00, runtime=0.1265s, unmet=2.00, hard_violations=0.00
+    preference_breakdown: compact_schedule=70.89; completion_bonus=200.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; fewer_days_on_campus=36.00; minimize_gaps=56.00; preferred_days=50.00; preferred_time_of_day=21.00
+  greedy: feasibility_rate=0.00, objective=-742.11, soft=457.89, semesters=1.00, runtime=0.0001s, unmet=2.00, hard_violations=0.00
+    preference_breakdown: compact_schedule=70.89; completion_bonus=200.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; fewer_days_on_campus=36.00; minimize_gaps=56.00; preferred_days=50.00; preferred_time_of_day=21.00
+  hybrid: feasibility_rate=0.00, objective=-742.11, soft=457.89, semesters=1.00, runtime=0.0023s, unmet=2.00, hard_violations=0.00
+    preference_breakdown: compact_schedule=70.89; completion_bonus=200.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; fewer_days_on_campus=36.00; minimize_gaps=56.00; preferred_days=50.00; preferred_time_of_day=21.00
+  micro_ga: feasibility_rate=0.00, objective=-742.11, soft=457.89, semesters=1.00, runtime=0.0103s, unmet=2.00, hard_violations=0.00
+    preference_breakdown: compact_schedule=70.89; completion_bonus=200.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; fewer_days_on_campus=36.00; minimize_gaps=56.00; preferred_days=50.00; preferred_time_of_day=21.00
+  milp: feasibility_rate=0.00, objective=-742.11, soft=457.89, semesters=1.00, runtime=0.0212s, unmet=2.00, hard_violations=0.00
+    preference_breakdown: compact_schedule=70.89; completion_bonus=200.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; fewer_days_on_campus=36.00; minimize_gaps=56.00; preferred_days=50.00; preferred_time_of_day=21.00
+    infeasibility: Unmet requirements: CSCI 309, CSCI 495.
+  simulated_annealing: feasibility_rate=0.00, objective=-742.11, soft=457.89, semesters=1.00, runtime=0.0097s, unmet=2.00, hard_violations=0.00
+    preference_breakdown: compact_schedule=70.89; completion_bonus=200.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; fewer_days_on_campus=36.00; minimize_gaps=56.00; preferred_days=50.00; preferred_time_of_day=21.00
+- G7: Fastest Graduation vs Time Preference
+  Description: The student can finish in Fall with late offerings or delay to Spring for better morning sections.
+  Expected: Methods should expose the speed-versus-preference tradeoff instead of collapsing both options.
+  Interpretation: Strong test for objective-weight sensitivity.
+  firefly: feasibility_rate=1.00, objective=547.43, soft=547.43, semesters=2.00, runtime=0.1674s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: compact_schedule=42.77; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=8.00; fewer_days_on_campus=54.00; preferred_time_of_day=42.67
+  genetic_algorithm: feasibility_rate=1.00, objective=547.43, soft=547.43, semesters=2.00, runtime=0.1413s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: compact_schedule=42.77; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=8.00; fewer_days_on_campus=54.00; preferred_time_of_day=42.67
+  greedy: feasibility_rate=1.00, objective=543.43, soft=543.43, semesters=2.00, runtime=0.0000s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: compact_schedule=42.77; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=8.00; fewer_days_on_campus=54.00; preferred_time_of_day=38.67
+  hybrid: feasibility_rate=1.00, objective=545.83, soft=545.83, semesters=2.00, runtime=0.0024s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: compact_schedule=42.77; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=8.00; fewer_days_on_campus=54.00; preferred_time_of_day=42.67
+  micro_ga: feasibility_rate=1.00, objective=547.43, soft=547.43, semesters=2.00, runtime=0.0119s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: compact_schedule=42.77; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=8.00; fewer_days_on_campus=54.00; preferred_time_of_day=42.67
+  milp: feasibility_rate=1.00, objective=519.00, soft=519.00, semesters=1.00, runtime=0.0233s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: compact_schedule=37.00; completion_bonus=400.00; empty_semester_penalty=-5.00; fastest_graduation=16.00; fewer_days_on_campus=27.00; preferred_time_of_day=44.00
+  simulated_annealing: feasibility_rate=1.00, objective=547.43, soft=547.43, semesters=2.00, runtime=0.0110s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: compact_schedule=42.77; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=8.00; fewer_days_on_campus=54.00; preferred_time_of_day=42.67
+- G8: Fewer Campus Days vs Section Availability
+  Description: One combination gives a single long Tuesday campus day; another gives two daytime campus days.
+  Expected: Algorithms should reveal whether they prefer fewer campus days or better daytime distribution.
+  Interpretation: Good paper case for conflicting student preferences.
+  firefly: feasibility_rate=1.00, objective=521.60, soft=521.60, semesters=1.00, runtime=0.1457s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=14.00; compact_schedule=34.60; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; fewer_days_on_campus=42.00; preferred_time_of_day=7.00
+  genetic_algorithm: feasibility_rate=1.00, objective=521.60, soft=521.60, semesters=1.00, runtime=0.1335s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=14.00; compact_schedule=34.60; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; fewer_days_on_campus=42.00; preferred_time_of_day=7.00
+  greedy: feasibility_rate=1.00, objective=519.00, soft=519.00, semesters=1.00, runtime=0.0000s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=14.00; compact_schedule=42.00; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; fewer_days_on_campus=28.00; preferred_time_of_day=11.00
+  hybrid: feasibility_rate=1.00, objective=521.60, soft=521.60, semesters=1.00, runtime=0.0023s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=14.00; compact_schedule=34.60; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; fewer_days_on_campus=42.00; preferred_time_of_day=7.00
+  micro_ga: feasibility_rate=1.00, objective=521.60, soft=521.60, semesters=1.00, runtime=0.0109s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=14.00; compact_schedule=34.60; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; fewer_days_on_campus=42.00; preferred_time_of_day=7.00
+  milp: feasibility_rate=1.00, objective=519.00, soft=519.00, semesters=1.00, runtime=0.0222s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=14.00; compact_schedule=42.00; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; fewer_days_on_campus=28.00; preferred_time_of_day=11.00
+  simulated_annealing: feasibility_rate=1.00, objective=521.60, soft=521.60, semesters=1.00, runtime=0.0101s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=14.00; compact_schedule=34.60; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; fewer_days_on_campus=42.00; preferred_time_of_day=7.00
+- S1: Tight Credit Caps
+  Description: Low term credit caps force sequencing decisions and expose completion-speed tradeoffs.
+  Expected: Methods should differ on how they distribute credits and avoid empty terms.
+  Interpretation: Greedy often becomes myopic under tight credit caps.
+  firefly: feasibility_rate=0.00, objective=-1057.00, soft=493.00, semesters=2.00, runtime=0.3017s, unmet=3.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=21.00; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00
+  genetic_algorithm: feasibility_rate=0.00, objective=-1057.00, soft=493.00, semesters=2.00, runtime=0.2243s, unmet=3.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=21.00; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00
+  greedy: feasibility_rate=0.00, objective=-1057.00, soft=493.00, semesters=2.00, runtime=0.0001s, unmet=3.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=21.00; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00
+  hybrid: feasibility_rate=0.00, objective=-1057.00, soft=493.00, semesters=2.00, runtime=0.0039s, unmet=3.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=21.00; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00
+  micro_ga: feasibility_rate=0.00, objective=-1057.00, soft=493.00, semesters=2.00, runtime=0.0172s, unmet=3.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=21.00; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00
+  milp: feasibility_rate=0.00, objective=-1057.00, soft=493.00, semesters=2.00, runtime=0.0221s, unmet=3.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=21.00; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00
+    infeasibility: Unmet requirements: CSCI 241, CSCI 245, CSCI 355.
+  simulated_annealing: feasibility_rate=0.00, objective=-1057.00, soft=493.00, semesters=2.00, runtime=0.0171s, unmet=3.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=21.00; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00
+- S2: Heavy Prerequisite Chain
+  Description: Long dependency chain with limited term availability.
+  Expected: Respect the chain and avoid impossible early placements.
+  Interpretation: Useful for feasibility and runtime separation.
+  firefly: feasibility_rate=0.00, objective=92.45, soft=1292.45, semesters=6.00, runtime=0.5284s, unmet=2.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=12.45; completion_bonus=1200.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; minimize_gaps=56.00
+  genetic_algorithm: feasibility_rate=0.00, objective=92.45, soft=1292.45, semesters=6.00, runtime=0.4032s, unmet=2.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=12.45; completion_bonus=1200.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; minimize_gaps=56.00
+  greedy: feasibility_rate=0.00, objective=92.45, soft=1292.45, semesters=6.00, runtime=0.0001s, unmet=2.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=12.45; completion_bonus=1200.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; minimize_gaps=56.00
+  hybrid: feasibility_rate=0.00, objective=92.45, soft=1292.45, semesters=6.00, runtime=0.0066s, unmet=2.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=12.45; completion_bonus=1200.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; minimize_gaps=56.00
+  micro_ga: feasibility_rate=0.00, objective=92.45, soft=1292.45, semesters=6.00, runtime=0.0300s, unmet=2.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=12.45; completion_bonus=1200.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; minimize_gaps=56.00
+  milp: feasibility_rate=0.00, objective=92.45, soft=1292.45, semesters=6.00, runtime=0.0231s, unmet=2.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=12.45; completion_bonus=1200.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; minimize_gaps=56.00
+    infeasibility: Unmet requirements: CSCI 245, CSCI 495.
+  simulated_annealing: feasibility_rate=0.00, objective=92.45, soft=1292.45, semesters=6.00, runtime=0.0297s, unmet=2.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=12.45; completion_bonus=1200.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; minimize_gaps=56.00
+- S3: Near-Infeasible Conflict Set
+  Description: Several required courses compete in one term with overlapping times and a strict credit cap.
+  Expected: Exact and stronger metaheuristics should find higher-quality feasible subsets when full completion is impossible.
+  Interpretation: Designed to create quality separation under partial completion.
+  firefly: feasibility_rate=0.00, objective=-66.29, soft=783.71, semesters=1.00, runtime=0.2076s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: compact_schedule=79.53; completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; minimize_gaps=53.51; preferred_time_of_day=26.67
+  genetic_algorithm: feasibility_rate=0.00, objective=-66.29, soft=783.71, semesters=1.00, runtime=0.1847s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: compact_schedule=79.53; completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; minimize_gaps=53.51; preferred_time_of_day=26.67
+  greedy: feasibility_rate=0.00, objective=-111.13, soft=738.87, semesters=1.00, runtime=0.0001s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: compact_schedule=71.53; completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; minimize_gaps=14.00; preferred_time_of_day=29.33
+  hybrid: feasibility_rate=0.00, objective=-66.29, soft=783.71, semesters=1.00, runtime=0.0032s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: compact_schedule=79.53; completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; minimize_gaps=53.51; preferred_time_of_day=26.67
+  micro_ga: feasibility_rate=0.00, objective=-66.29, soft=783.71, semesters=1.00, runtime=0.0148s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: compact_schedule=79.53; completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; minimize_gaps=53.51; preferred_time_of_day=26.67
+  milp: feasibility_rate=0.00, objective=-111.13, soft=738.87, semesters=1.00, runtime=0.0221s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: compact_schedule=71.53; completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; minimize_gaps=14.00; preferred_time_of_day=29.33
+    infeasibility: Unmet requirements: CSCI 309.
+  simulated_annealing: feasibility_rate=0.00, objective=-66.29, soft=783.71, semesters=1.00, runtime=0.0139s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: compact_schedule=79.53; completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; minimize_gaps=53.51; preferred_time_of_day=26.67
+- S4: Balanced Workload vs Shortest Completion
+  Description: One solution finishes quickly but with lopsided loads; another spreads work more evenly.
+  Expected: Algorithms should differ depending on how well they optimize the weighted objective.
+  Interpretation: Useful for comparing exact, greedy, and stochastic methods.
+  firefly: feasibility_rate=0.00, objective=31.38, soft=881.38, semesters=2.00, runtime=0.3143s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=24.00; completion_bonus=800.00; empty_semester_penalty=-0.00; fastest_graduation=6.00; fewer_days_on_campus=36.00; preferred_time_of_day=15.38
+  genetic_algorithm: feasibility_rate=0.00, objective=31.38, soft=881.38, semesters=2.00, runtime=0.2796s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=24.00; completion_bonus=800.00; empty_semester_penalty=-0.00; fastest_graduation=6.00; fewer_days_on_campus=36.00; preferred_time_of_day=15.38
+  greedy: feasibility_rate=0.00, objective=28.00, soft=878.00, semesters=2.00, runtime=0.0001s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=6.00; completion_bonus=800.00; empty_semester_penalty=-0.00; fastest_graduation=6.00; fewer_days_on_campus=54.00; preferred_time_of_day=12.00
+  hybrid: feasibility_rate=0.00, objective=30.02, soft=880.02, semesters=2.00, runtime=0.0047s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=24.00; completion_bonus=800.00; empty_semester_penalty=-0.00; fastest_graduation=6.00; fewer_days_on_campus=36.00; preferred_time_of_day=15.38
+  micro_ga: feasibility_rate=0.00, objective=31.38, soft=881.38, semesters=2.00, runtime=0.0227s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=24.00; completion_bonus=800.00; empty_semester_penalty=-0.00; fastest_graduation=6.00; fewer_days_on_campus=36.00; preferred_time_of_day=15.38
+  milp: feasibility_rate=0.00, objective=31.38, soft=881.38, semesters=2.00, runtime=0.0254s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=24.00; completion_bonus=800.00; empty_semester_penalty=-0.00; fastest_graduation=6.00; fewer_days_on_campus=36.00; preferred_time_of_day=15.38
+    infeasibility: Unmet requirements: CSCI 309.
+  simulated_annealing: feasibility_rate=0.00, objective=31.38, soft=881.38, semesters=2.00, runtime=0.0219s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=24.00; completion_bonus=800.00; empty_semester_penalty=-0.00; fastest_graduation=6.00; fewer_days_on_campus=36.00; preferred_time_of_day=15.38
+- S5: Dense Section Portfolio
+  Description: Many section combinations are feasible in one term, with competing choices on days, gaps, and time of day.
+  Expected: Metaheuristics should separate on objective quality and stability because the feasible schedule set is large.
+  Interpretation: Designed specifically to reduce tie rates among stochastic planners.
+  firefly: feasibility_rate=0.00, objective=-513.18, soft=686.82, semesters=1.00, runtime=0.2107s, unmet=2.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=14.00; compact_schedule=61.07; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; fewer_days_on_campus=42.00; minimize_gaps=40.09; preferred_days=80.00; preferred_time_of_day=25.67
+  genetic_algorithm: feasibility_rate=0.00, objective=-513.18, soft=686.82, semesters=1.00, runtime=0.1873s, unmet=2.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=14.00; compact_schedule=61.07; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; fewer_days_on_campus=42.00; minimize_gaps=40.09; preferred_days=80.00; preferred_time_of_day=25.67
+  greedy: feasibility_rate=0.00, objective=-513.18, soft=686.82, semesters=1.00, runtime=0.0001s, unmet=2.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=14.00; compact_schedule=61.07; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; fewer_days_on_campus=42.00; minimize_gaps=40.09; preferred_days=80.00; preferred_time_of_day=25.67
+  hybrid: feasibility_rate=0.00, objective=-513.18, soft=686.82, semesters=1.00, runtime=0.0032s, unmet=2.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=14.00; compact_schedule=61.07; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; fewer_days_on_campus=42.00; minimize_gaps=40.09; preferred_days=80.00; preferred_time_of_day=25.67
+  micro_ga: feasibility_rate=0.00, objective=-513.18, soft=686.82, semesters=1.00, runtime=0.0148s, unmet=2.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=14.00; compact_schedule=61.07; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; fewer_days_on_campus=42.00; minimize_gaps=40.09; preferred_days=80.00; preferred_time_of_day=25.67
+  milp: feasibility_rate=0.00, objective=-513.18, soft=686.82, semesters=1.00, runtime=0.0221s, unmet=2.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=14.00; compact_schedule=61.07; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; fewer_days_on_campus=42.00; minimize_gaps=40.09; preferred_days=80.00; preferred_time_of_day=25.67
+    infeasibility: Unmet requirements: CSCI 309, CSCI 495.
+  simulated_annealing: feasibility_rate=0.00, objective=-513.18, soft=686.82, semesters=1.00, runtime=0.0146s, unmet=2.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=14.00; compact_schedule=61.07; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; fewer_days_on_campus=42.00; minimize_gaps=40.09; preferred_days=80.00; preferred_time_of_day=25.67
+- S6: Graduation Speed vs Compactness
+  Description: A student can finish quickly with evening fall sections or delay into spring for a dense TR daytime block.
+  Expected: Algorithms should expose a visible tradeoff between finishing early and achieving a compact daytime schedule.
+  Interpretation: High-choice two-term scenario intended to separate search quality.
+  firefly: feasibility_rate=1.00, objective=965.42, soft=965.42, semesters=2.00, runtime=0.3216s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=8.00; compact_schedule=82.67; completion_bonus=800.00; empty_semester_penalty=-0.00; fastest_graduation=10.00; fewer_days_on_campus=36.00; preferred_time_of_day=28.75
+  genetic_algorithm: feasibility_rate=1.00, objective=965.42, soft=965.42, semesters=2.00, runtime=0.3127s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=8.00; compact_schedule=82.67; completion_bonus=800.00; empty_semester_penalty=-0.00; fastest_graduation=10.00; fewer_days_on_campus=36.00; preferred_time_of_day=28.75
+  greedy: feasibility_rate=1.00, objective=954.05, soft=954.05, semesters=2.00, runtime=0.0001s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=4.00; compact_schedule=82.80; completion_bonus=800.00; empty_semester_penalty=-0.00; fastest_graduation=10.00; fewer_days_on_campus=36.00; preferred_time_of_day=21.25
+  hybrid: feasibility_rate=1.00, objective=962.78, soft=962.78, semesters=2.00, runtime=0.0051s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=8.00; compact_schedule=82.67; completion_bonus=800.00; empty_semester_penalty=-0.00; fastest_graduation=10.00; fewer_days_on_campus=36.00; preferred_time_of_day=28.75
+  micro_ga: feasibility_rate=1.00, objective=965.42, soft=965.42, semesters=2.00, runtime=0.0247s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=8.00; compact_schedule=82.67; completion_bonus=800.00; empty_semester_penalty=-0.00; fastest_graduation=10.00; fewer_days_on_campus=36.00; preferred_time_of_day=28.75
+  milp: feasibility_rate=1.00, objective=976.95, soft=976.95, semesters=2.00, runtime=0.0315s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=16.00; compact_schedule=63.20; completion_bonus=800.00; empty_semester_penalty=-0.00; fastest_graduation=10.00; fewer_days_on_campus=54.00; preferred_time_of_day=33.75
+  simulated_annealing: feasibility_rate=1.00, objective=965.42, soft=965.42, semesters=2.00, runtime=0.0239s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=8.00; compact_schedule=82.67; completion_bonus=800.00; empty_semester_penalty=-0.00; fastest_graduation=10.00; fewer_days_on_campus=36.00; preferred_time_of_day=28.75
+- S7: Day Clustering vs Gap Minimization
+  Description: A two-day TR schedule exists but with long idle gaps; an MW/TR mix uses more days but is tighter.
+  Expected: Algorithms should rank clustering and gap penalties differently under repeated trials.
+  Interpretation: Useful for exposing instability and search bias among stochastic methods.
+  firefly: feasibility_rate=0.00, objective=-153.83, soft=696.17, semesters=1.00, runtime=0.1811s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: compact_schedule=67.83; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; fewer_days_on_campus=39.00; minimize_gaps=95.33; preferred_days=70.00
+  genetic_algorithm: feasibility_rate=0.00, objective=-153.83, soft=696.17, semesters=1.00, runtime=0.1626s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: compact_schedule=67.83; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; fewer_days_on_campus=39.00; minimize_gaps=95.33; preferred_days=70.00
+  greedy: feasibility_rate=0.00, objective=-153.83, soft=696.17, semesters=1.00, runtime=0.0000s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: compact_schedule=67.83; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; fewer_days_on_campus=39.00; minimize_gaps=95.33; preferred_days=70.00
+  hybrid: feasibility_rate=0.00, objective=-153.83, soft=696.17, semesters=1.00, runtime=0.0028s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: compact_schedule=67.83; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; fewer_days_on_campus=39.00; minimize_gaps=95.33; preferred_days=70.00
+  micro_ga: feasibility_rate=0.00, objective=-153.83, soft=696.17, semesters=1.00, runtime=0.0132s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: compact_schedule=67.83; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; fewer_days_on_campus=39.00; minimize_gaps=95.33; preferred_days=70.00
+  milp: feasibility_rate=0.00, objective=-153.83, soft=696.17, semesters=1.00, runtime=0.0229s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: compact_schedule=67.83; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; fewer_days_on_campus=39.00; minimize_gaps=95.33; preferred_days=70.00
+    infeasibility: Unmet requirements: CSCI 309.
+  simulated_annealing: feasibility_rate=0.00, objective=-153.83, soft=696.17, semesters=1.00, runtime=0.0127s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: compact_schedule=67.83; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=24.00; fewer_days_on_campus=39.00; minimize_gaps=95.33; preferred_days=70.00
+- A1: Sensitivity: Weight Shift
+  Description: Same structure as G7, but completion speed receives more weight.
+  Expected: Methods should expose the speed-versus-preference tradeoff instead of collapsing both options.
+  Interpretation: Strong test for objective-weight sensitivity.
+  firefly: feasibility_rate=1.00, objective=538.10, soft=538.10, semesters=2.00, runtime=0.1651s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: compact_schedule=42.77; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=20.00; fewer_days_on_campus=54.00; preferred_time_of_day=21.33
+  genetic_algorithm: feasibility_rate=1.00, objective=538.10, soft=538.10, semesters=2.00, runtime=0.1402s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: compact_schedule=42.77; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=20.00; fewer_days_on_campus=54.00; preferred_time_of_day=21.33
+  greedy: feasibility_rate=1.00, objective=536.10, soft=536.10, semesters=2.00, runtime=0.0000s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: compact_schedule=42.77; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=20.00; fewer_days_on_campus=54.00; preferred_time_of_day=19.33
+  hybrid: feasibility_rate=1.00, objective=537.30, soft=537.30, semesters=2.00, runtime=0.0025s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: compact_schedule=42.77; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=20.00; fewer_days_on_campus=54.00; preferred_time_of_day=21.33
+  micro_ga: feasibility_rate=1.00, objective=538.10, soft=538.10, semesters=2.00, runtime=0.0115s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: compact_schedule=42.77; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=20.00; fewer_days_on_campus=54.00; preferred_time_of_day=21.33
+  milp: feasibility_rate=1.00, objective=521.00, soft=521.00, semesters=1.00, runtime=0.0232s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: compact_schedule=37.00; completion_bonus=400.00; empty_semester_penalty=-5.00; fastest_graduation=40.00; fewer_days_on_campus=27.00; preferred_time_of_day=22.00
+  simulated_annealing: feasibility_rate=1.00, objective=538.10, soft=538.10, semesters=2.00, runtime=0.0109s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: compact_schedule=42.77; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=20.00; fewer_days_on_campus=54.00; preferred_time_of_day=21.33
+- A2: Sensitivity: Credit Limit Shift
+  Description: Relaxed credit cap variant of S1.
+  Expected: Methods should differ on how they distribute credits and avoid empty terms.
+  Interpretation: Greedy often becomes myopic under tight credit caps.
+  firefly: feasibility_rate=0.00, objective=-1057.00, soft=493.00, semesters=2.00, runtime=0.2974s, unmet=3.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=21.00; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00
+  genetic_algorithm: feasibility_rate=0.00, objective=-1057.00, soft=493.00, semesters=2.00, runtime=0.2206s, unmet=3.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=21.00; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00
+  greedy: feasibility_rate=0.00, objective=-1057.00, soft=493.00, semesters=2.00, runtime=0.0001s, unmet=3.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=21.00; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00
+  hybrid: feasibility_rate=0.00, objective=-1057.00, soft=493.00, semesters=2.00, runtime=0.0038s, unmet=3.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=21.00; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00
+  micro_ga: feasibility_rate=0.00, objective=-1057.00, soft=493.00, semesters=2.00, runtime=0.0179s, unmet=3.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=21.00; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00
+  milp: feasibility_rate=0.00, objective=-1057.00, soft=493.00, semesters=2.00, runtime=0.0222s, unmet=3.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=21.00; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00
+    infeasibility: Unmet requirements: CSCI 241, CSCI 245, CSCI 355.
+  simulated_annealing: feasibility_rate=0.00, objective=-1057.00, soft=493.00, semesters=2.00, runtime=0.0172s, unmet=3.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=21.00; completion_bonus=400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00
+- A3: Sensitivity: Tighter Availability
+  Description: Term flexibility is reduced to make the scheduling problem more brittle.
+  Expected: Completion should become harder and preference quality should degrade.
+  Interpretation: Used for sensitivity analysis on term scarcity.
+  firefly: feasibility_rate=0.00, objective=-152.50, soft=697.50, semesters=2.00, runtime=0.2595s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=18.00; completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=6.00; fewer_days_on_campus=54.00; preferred_time_of_day=19.50
+  genetic_algorithm: feasibility_rate=0.00, objective=-152.50, soft=697.50, semesters=2.00, runtime=0.2337s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=18.00; completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=6.00; fewer_days_on_campus=54.00; preferred_time_of_day=19.50
+  greedy: feasibility_rate=0.00, objective=-152.50, soft=697.50, semesters=2.00, runtime=0.0001s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=18.00; completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=6.00; fewer_days_on_campus=54.00; preferred_time_of_day=19.50
+  hybrid: feasibility_rate=0.00, objective=-152.50, soft=697.50, semesters=2.00, runtime=0.0040s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=18.00; completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=6.00; fewer_days_on_campus=54.00; preferred_time_of_day=19.50
+  micro_ga: feasibility_rate=0.00, objective=-152.50, soft=697.50, semesters=2.00, runtime=0.0186s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=18.00; completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=6.00; fewer_days_on_campus=54.00; preferred_time_of_day=19.50
+  milp: feasibility_rate=0.00, objective=-152.50, soft=697.50, semesters=2.00, runtime=0.0228s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=18.00; completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=6.00; fewer_days_on_campus=54.00; preferred_time_of_day=19.50
+    infeasibility: Unmet requirements: CSCI 309.
+  simulated_annealing: feasibility_rate=0.00, objective=-152.50, soft=697.50, semesters=2.00, runtime=0.0181s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=18.00; completion_bonus=600.00; empty_semester_penalty=-0.00; fastest_graduation=6.00; fewer_days_on_campus=54.00; preferred_time_of_day=19.50
+- D1: Discriminating Local Choice Trap
+  Description: A high-priority morning section blocks multiple lower-priority courses, while a lower-preference section enables broader completion.
+  Expected: Stronger search should sacrifice a locally attractive section when it improves total completion or objective quality.
+  Interpretation: Designed to reduce ties caused by greedy section choice and expose objective-aware search behavior.
+  firefly: feasibility_rate=0.00, objective=-197.56, soft=727.44, semesters=1.00, runtime=0.2246s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=14.00; compact_schedule=123.33; completion_bonus=375.00; empty_semester_penalty=-0.00; fastest_graduation=10.00; minimize_gaps=132.00; preferred_time_of_day=73.11
+  genetic_algorithm: feasibility_rate=0.00, objective=-197.56, soft=727.44, semesters=1.00, runtime=0.2064s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=14.00; compact_schedule=123.33; completion_bonus=375.00; empty_semester_penalty=-0.00; fastest_graduation=10.00; minimize_gaps=132.00; preferred_time_of_day=73.11
+  greedy: feasibility_rate=0.00, objective=-197.56, soft=727.44, semesters=1.00, runtime=0.0001s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=14.00; compact_schedule=123.33; completion_bonus=375.00; empty_semester_penalty=-0.00; fastest_graduation=10.00; minimize_gaps=132.00; preferred_time_of_day=73.11
+  hybrid: feasibility_rate=0.00, objective=-197.56, soft=727.44, semesters=1.00, runtime=0.0035s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=14.00; compact_schedule=123.33; completion_bonus=375.00; empty_semester_penalty=-0.00; fastest_graduation=10.00; minimize_gaps=132.00; preferred_time_of_day=73.11
+  micro_ga: feasibility_rate=0.00, objective=-197.56, soft=727.44, semesters=1.00, runtime=0.0165s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=14.00; compact_schedule=123.33; completion_bonus=375.00; empty_semester_penalty=-0.00; fastest_graduation=10.00; minimize_gaps=132.00; preferred_time_of_day=73.11
+  milp: feasibility_rate=0.00, objective=-197.56, soft=727.44, semesters=1.00, runtime=0.0226s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=14.00; compact_schedule=123.33; completion_bonus=375.00; empty_semester_penalty=-0.00; fastest_graduation=10.00; minimize_gaps=132.00; preferred_time_of_day=73.11
+    infeasibility: Unmet requirements: CSCI 309.
+  simulated_annealing: feasibility_rate=0.00, objective=-197.56, soft=727.44, semesters=1.00, runtime=0.0163s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=14.00; compact_schedule=123.33; completion_bonus=375.00; empty_semester_penalty=-0.00; fastest_graduation=10.00; minimize_gaps=132.00; preferred_time_of_day=73.11
+- D2: Discriminating Preference-Heavy Portfolio
+  Description: The student can finish quickly with weak evening/Friday options or delay for a compact TR daytime block under a preference-sensitive objective.
+  Expected: Algorithms should expose whether they preserve earliest completion or search for the stronger preference bundle.
+  Interpretation: Uses a lower completion bonus so soft-constraint quality has enough weight to separate algorithms.
+  firefly: feasibility_rate=1.00, objective=778.70, soft=778.70, semesters=1.00, runtime=0.2779s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=7.00; compact_schedule=157.60; completion_bonus=360.00; empty_semester_penalty=-0.00; fastest_graduation=8.00; fewer_days_on_campus=0.00; minimize_gaps=190.67; preferred_days=51.43; preferred_time_of_day=4.00
+  genetic_algorithm: feasibility_rate=1.00, objective=778.70, soft=778.70, semesters=1.00, runtime=0.2465s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=7.00; compact_schedule=157.60; completion_bonus=360.00; empty_semester_penalty=-0.00; fastest_graduation=8.00; fewer_days_on_campus=0.00; minimize_gaps=190.67; preferred_days=51.43; preferred_time_of_day=4.00
+  greedy: feasibility_rate=1.00, objective=778.70, soft=778.70, semesters=1.00, runtime=0.0001s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=7.00; compact_schedule=157.60; completion_bonus=360.00; empty_semester_penalty=-0.00; fastest_graduation=8.00; fewer_days_on_campus=0.00; minimize_gaps=190.67; preferred_days=51.43; preferred_time_of_day=4.00
+  hybrid: feasibility_rate=1.00, objective=778.70, soft=778.70, semesters=1.00, runtime=0.0042s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=7.00; compact_schedule=157.60; completion_bonus=360.00; empty_semester_penalty=-0.00; fastest_graduation=8.00; fewer_days_on_campus=0.00; minimize_gaps=190.67; preferred_days=51.43; preferred_time_of_day=4.00
+  micro_ga: feasibility_rate=1.00, objective=778.70, soft=778.70, semesters=1.00, runtime=0.0199s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=7.00; compact_schedule=157.60; completion_bonus=360.00; empty_semester_penalty=-0.00; fastest_graduation=8.00; fewer_days_on_campus=0.00; minimize_gaps=190.67; preferred_days=51.43; preferred_time_of_day=4.00
+  milp: feasibility_rate=1.00, objective=954.67, soft=954.67, semesters=1.00, runtime=0.0245s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=14.00; compact_schedule=106.67; completion_bonus=360.00; empty_semester_penalty=-12.00; fastest_graduation=8.00; fewer_days_on_campus=84.00; minimize_gaps=156.00; preferred_days=180.00; preferred_time_of_day=58.00
+  simulated_annealing: feasibility_rate=1.00, objective=778.70, soft=778.70, semesters=1.00, runtime=0.0191s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=7.00; compact_schedule=157.60; completion_bonus=360.00; empty_semester_penalty=-0.00; fastest_graduation=8.00; fewer_days_on_campus=0.00; minimize_gaps=190.67; preferred_days=51.43; preferred_time_of_day=4.00
+- D3: Discriminating Dense Conflict Portfolio
+  Description: Five one-term requirements create many section combinations, but credit and conflict limits force search to choose a high-quality feasible subset.
+  Expected: Repeated stochastic trials should show quality or stability differences rather than identical outcomes.
+  Interpretation: Constructed to enlarge the feasible neighborhood and reduce deterministic ties among shared-encoding metaheuristics.
+  firefly: feasibility_rate=0.00, objective=133.83, soft=1058.83, semesters=1.00, runtime=0.2967s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=14.00; compact_schedule=91.67; completion_bonus=500.00; empty_semester_penalty=-0.00; fastest_graduation=10.00; fewer_days_on_campus=72.00; minimize_gaps=144.00; preferred_days=160.00; preferred_time_of_day=67.17
+  genetic_algorithm: feasibility_rate=0.00, objective=133.83, soft=1058.83, semesters=1.00, runtime=0.2862s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=14.00; compact_schedule=91.67; completion_bonus=500.00; empty_semester_penalty=-0.00; fastest_graduation=10.00; fewer_days_on_campus=72.00; minimize_gaps=144.00; preferred_days=160.00; preferred_time_of_day=67.17
+  greedy: feasibility_rate=0.00, objective=133.83, soft=1058.83, semesters=1.00, runtime=0.0001s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=14.00; compact_schedule=91.67; completion_bonus=500.00; empty_semester_penalty=-0.00; fastest_graduation=10.00; fewer_days_on_campus=72.00; minimize_gaps=144.00; preferred_days=160.00; preferred_time_of_day=67.17
+  hybrid: feasibility_rate=0.00, objective=133.83, soft=1058.83, semesters=1.00, runtime=0.0061s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=14.00; compact_schedule=91.67; completion_bonus=500.00; empty_semester_penalty=-0.00; fastest_graduation=10.00; fewer_days_on_campus=72.00; minimize_gaps=144.00; preferred_days=160.00; preferred_time_of_day=67.17
+  micro_ga: feasibility_rate=0.00, objective=133.83, soft=1058.83, semesters=1.00, runtime=0.0231s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=14.00; compact_schedule=91.67; completion_bonus=500.00; empty_semester_penalty=-0.00; fastest_graduation=10.00; fewer_days_on_campus=72.00; minimize_gaps=144.00; preferred_days=160.00; preferred_time_of_day=67.17
+  milp: feasibility_rate=0.00, objective=133.83, soft=1058.83, semesters=1.00, runtime=0.0262s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=14.00; compact_schedule=91.67; completion_bonus=500.00; empty_semester_penalty=-0.00; fastest_graduation=10.00; fewer_days_on_campus=72.00; minimize_gaps=144.00; preferred_days=160.00; preferred_time_of_day=67.17
+    infeasibility: Unmet requirements: CSCI 495.
+  simulated_annealing: feasibility_rate=0.00, objective=133.83, soft=1058.83, semesters=1.00, runtime=0.0231s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=14.00; compact_schedule=91.67; completion_bonus=500.00; empty_semester_penalty=-0.00; fastest_graduation=10.00; fewer_days_on_campus=72.00; minimize_gaps=144.00; preferred_days=160.00; preferred_time_of_day=67.17
+- F1: Full CSCI Major Horizon
+  Description: A full-program CSCI-only major requirement test using the 13 catalog CSCI core requirements plus a documented four-course elective package.
+  Expected: Schedule the complete CSCI core and selected CSCI electives across a multi-semester horizon while respecting prerequisite order.
+  Interpretation: This scenario tests the student's full CSCI major path rather than only one-semester or near-graduation cases; non-CSCI math/science/breadth requirements are intentionally excluded.
+  firefly: feasibility_rate=1.00, objective=3511.54, soft=3511.54, semesters=6.00, runtime=1.2100s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=0.00; compact_schedule=39.55; completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00
+  genetic_algorithm: feasibility_rate=1.00, objective=3511.55, soft=3511.55, semesters=6.00, runtime=0.7953s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=0.00; compact_schedule=39.55; completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00
+  greedy: feasibility_rate=1.00, objective=3510.80, soft=3510.80, semesters=6.00, runtime=0.0002s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=0.00; compact_schedule=38.80; completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00
+  hybrid: feasibility_rate=1.00, objective=3511.50, soft=3511.50, semesters=6.00, runtime=0.0132s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=0.00; compact_schedule=39.55; completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00
+  micro_ga: feasibility_rate=1.00, objective=3511.42, soft=3511.42, semesters=6.00, runtime=0.0604s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=0.00; compact_schedule=39.55; completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00
+  milp: feasibility_rate=1.00, objective=3510.47, soft=3510.47, semesters=6.00, runtime=0.0304s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=0.00; compact_schedule=38.47; completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00
+  simulated_annealing: feasibility_rate=1.00, objective=3511.38, soft=3511.38, semesters=6.00, runtime=0.0610s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=0.00; compact_schedule=39.55; completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00
+- F2: Full CSCI Transfer Profile
+  Description: A transfer-style CSCI-only full-major case where introductory CSCI and discrete mathematics are already completed.
+  Expected: Schedule the complete CSCI core and selected CSCI electives across a multi-semester horizon while respecting prerequisite order.
+  Interpretation: Adds evidence for a non-freshman profile without changing the objective function or algorithm set.
+  firefly: feasibility_rate=1.00, objective=3602.16, soft=3602.16, semesters=6.00, runtime=1.0643s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=84.00; compact_schedule=41.20; completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=48.00; preferred_time_of_day=28.96
+  genetic_algorithm: feasibility_rate=1.00, objective=3602.16, soft=3602.16, semesters=6.00, runtime=0.6688s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=84.00; compact_schedule=41.20; completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=48.00; preferred_time_of_day=28.96
+  greedy: feasibility_rate=1.00, objective=3601.31, soft=3601.31, semesters=6.00, runtime=0.0001s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=84.00; compact_schedule=40.60; completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=48.00; preferred_time_of_day=28.71
+  hybrid: feasibility_rate=1.00, objective=3601.99, soft=3601.99, semesters=6.00, runtime=0.0110s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=84.00; compact_schedule=41.20; completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=48.00; preferred_time_of_day=28.96
+  micro_ga: feasibility_rate=1.00, objective=3602.16, soft=3602.16, semesters=6.00, runtime=0.0502s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=84.00; compact_schedule=41.20; completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=48.00; preferred_time_of_day=28.96
+  milp: feasibility_rate=0.00, objective=2545.84, soft=3395.84, semesters=6.00, runtime=0.0358s, unmet=1.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=84.00; compact_schedule=37.50; completion_bonus=3200.00; empty_semester_penalty=-0.00; fastest_graduation=48.00; preferred_time_of_day=26.34
+    infeasibility: Unmet requirements: CSCI 324.
+  simulated_annealing: feasibility_rate=1.00, objective=3601.79, soft=3601.79, semesters=6.00, runtime=0.0492s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=84.00; compact_schedule=41.20; completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=48.00; preferred_time_of_day=28.96
+- F3: Full CSCI Part-Time Profile
+  Description: A part-time full-major CSCI-only case with a lower credit cap and a longer planning horizon.
+  Expected: Schedule the complete CSCI core and selected CSCI electives across a multi-semester horizon while respecting prerequisite order.
+  Interpretation: Tests whether planners still complete the same CSCI requirement set when full-time credit loads are not allowed.
+  firefly: feasibility_rate=1.00, objective=3584.03, soft=3584.03, semesters=9.00, runtime=1.3304s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=126.00; balanced_workload=10.03; completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=48.00
+  genetic_algorithm: feasibility_rate=1.00, objective=3584.03, soft=3584.03, semesters=9.00, runtime=0.7545s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=126.00; balanced_workload=10.03; completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=48.00
+  greedy: feasibility_rate=1.00, objective=3584.03, soft=3584.03, semesters=9.00, runtime=0.0002s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=126.00; balanced_workload=10.03; completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=48.00
+  hybrid: feasibility_rate=1.00, objective=3584.03, soft=3584.03, semesters=9.00, runtime=0.0122s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=126.00; balanced_workload=10.03; completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=48.00
+  micro_ga: feasibility_rate=1.00, objective=3584.03, soft=3584.03, semesters=9.00, runtime=0.0580s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=126.00; balanced_workload=10.03; completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=48.00
+  milp: feasibility_rate=1.00, objective=3584.03, soft=3584.03, semesters=9.00, runtime=0.0305s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=126.00; balanced_workload=10.03; completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=48.00
+  simulated_annealing: feasibility_rate=1.00, objective=3584.03, soft=3584.03, semesters=9.00, runtime=0.0564s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=126.00; balanced_workload=10.03; completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=48.00
+- F4: Full CSCI Evening Preference Profile
+  Description: A full-major CSCI-only case for a student who prefers late-day sections and fewer campus days.
+  Expected: Schedule the complete CSCI core and selected CSCI electives across a multi-semester horizon while respecting prerequisite order.
+  Interpretation: Adds a preference-oriented full-horizon case where the algorithms can trade speed against schedule shape.
+  firefly: feasibility_rate=1.00, objective=3624.10, soft=3624.10, semesters=6.00, runtime=1.2247s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00; fewer_days_on_campus=135.00; minimize_gaps=0.00; preferred_time_of_day=17.10
+  genetic_algorithm: feasibility_rate=1.00, objective=3624.10, soft=3624.10, semesters=6.00, runtime=0.7623s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00; fewer_days_on_campus=135.00; minimize_gaps=0.00; preferred_time_of_day=17.10
+  greedy: feasibility_rate=0.00, objective=2010.92, soft=3210.92, semesters=6.00, runtime=0.0002s, unmet=2.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=3000.00; empty_semester_penalty=-0.00; fastest_graduation=72.00; fewer_days_on_campus=117.00; minimize_gaps=0.00; preferred_time_of_day=21.92
+  hybrid: feasibility_rate=1.00, objective=3624.10, soft=3624.10, semesters=6.00, runtime=0.0125s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00; fewer_days_on_campus=135.00; minimize_gaps=0.00; preferred_time_of_day=17.10
+  micro_ga: feasibility_rate=1.00, objective=3624.00, soft=3624.00, semesters=6.00, runtime=0.0572s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00; fewer_days_on_campus=135.00; minimize_gaps=0.00; preferred_time_of_day=17.10
+  milp: feasibility_rate=1.00, objective=3606.20, soft=3606.20, semesters=6.00, runtime=0.0279s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00; fewer_days_on_campus=117.00; minimize_gaps=0.00; preferred_time_of_day=17.20
+  simulated_annealing: feasibility_rate=1.00, objective=3624.10, soft=3624.10, semesters=6.00, runtime=0.0572s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00; fewer_days_on_campus=135.00; minimize_gaps=0.00; preferred_time_of_day=17.10
+- F5: Full CSCI Tight-Credit Profile
+  Description: A full-major CSCI-only case with a tighter maximum credit load than the baseline full-major case.
+  Expected: Schedule the complete CSCI core and selected CSCI electives across a multi-semester horizon while respecting prerequisite order.
+  Interpretation: Tests whether algorithms preserve completion quality when the schedule cannot use 14-15 credit terms.
+  firefly: feasibility_rate=1.00, objective=3516.74, soft=3516.74, semesters=7.00, runtime=1.2743s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=3.63; compact_schedule=41.12; completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00
+  genetic_algorithm: feasibility_rate=1.00, objective=3516.75, soft=3516.75, semesters=7.00, runtime=0.8290s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=3.63; compact_schedule=41.12; completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00
+  greedy: feasibility_rate=1.00, objective=3516.13, soft=3516.13, semesters=7.00, runtime=0.0002s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=3.63; compact_schedule=40.50; completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00
+  hybrid: feasibility_rate=1.00, objective=3516.68, soft=3516.68, semesters=7.00, runtime=0.0132s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=3.63; compact_schedule=41.12; completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00
+  micro_ga: feasibility_rate=1.00, objective=3516.74, soft=3516.74, semesters=7.00, runtime=0.0632s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=3.63; compact_schedule=41.12; completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00
+  milp: feasibility_rate=1.00, objective=3513.14, soft=3513.14, semesters=7.00, runtime=0.0284s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=3.63; compact_schedule=37.51; completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00
+  simulated_annealing: feasibility_rate=1.00, objective=3516.73, soft=3516.73, semesters=7.00, runtime=0.0635s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: balanced_workload=3.63; compact_schedule=41.12; completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00
+- F6: Full CSCI Senior Completion Profile
+  Description: A senior-style CSCI-only full-major case focused on remaining upper-division, capstone, and elective work.
+  Expected: Schedule the complete CSCI core and selected CSCI electives across a multi-semester horizon while respecting prerequisite order.
+  Interpretation: Adds evidence for late-program planning rather than only beginning-of-program planning.
+  firefly: feasibility_rate=1.00, objective=3569.92, soft=3569.92, semesters=4.00, runtime=0.8391s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=56.00; compact_schedule=41.92; completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00
+  genetic_algorithm: feasibility_rate=1.00, objective=3569.92, soft=3569.92, semesters=4.00, runtime=0.4951s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=56.00; compact_schedule=41.92; completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00
+  greedy: feasibility_rate=1.00, objective=3569.00, soft=3569.00, semesters=4.00, runtime=0.0001s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=56.00; compact_schedule=41.00; completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00
+  hybrid: feasibility_rate=1.00, objective=3569.33, soft=3569.33, semesters=4.00, runtime=0.0081s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=56.00; compact_schedule=41.65; completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00
+  micro_ga: feasibility_rate=1.00, objective=3569.92, soft=3569.92, semesters=4.00, runtime=0.0358s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=56.00; compact_schedule=41.92; completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00
+  milp: feasibility_rate=1.00, objective=3568.86, soft=3568.86, semesters=4.00, runtime=0.0257s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=56.00; compact_schedule=40.86; completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00
+  simulated_annealing: feasibility_rate=1.00, objective=3569.92, soft=3569.92, semesters=4.00, runtime=0.0367s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: avoid_friday=56.00; compact_schedule=41.92; completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00
+- F7: Full CSCI Alternate Electives Profile
+  Description: A baseline-load full-major CSCI-only case using a different available CSCI elective package.
+  Expected: Schedule the complete CSCI core and selected CSCI electives across a multi-semester horizon while respecting prerequisite order.
+  Interpretation: Tests whether the full-major result is stable under a different catalog-valid elective package from the workbook.
+  firefly: feasibility_rate=1.00, objective=3667.33, soft=3667.33, semesters=6.00, runtime=1.2410s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00; fewer_days_on_campus=135.00; minimize_gaps=0.00; preferred_days=38.71; preferred_time_of_day=21.62
+  genetic_algorithm: feasibility_rate=1.00, objective=3667.33, soft=3667.33, semesters=6.00, runtime=0.8703s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00; fewer_days_on_campus=135.00; minimize_gaps=0.00; preferred_days=38.71; preferred_time_of_day=21.62
+  greedy: feasibility_rate=1.00, objective=3659.47, soft=3659.47, semesters=6.00, runtime=0.0002s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00; fewer_days_on_campus=126.00; minimize_gaps=0.00; preferred_days=39.06; preferred_time_of_day=22.41
+  hybrid: feasibility_rate=1.00, objective=3667.33, soft=3667.33, semesters=6.00, runtime=0.0141s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00; fewer_days_on_campus=135.00; minimize_gaps=0.00; preferred_days=38.71; preferred_time_of_day=21.62
+  micro_ga: feasibility_rate=1.00, objective=3663.64, soft=3663.64, semesters=6.00, runtime=0.0673s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00; fewer_days_on_campus=135.00; minimize_gaps=0.00; preferred_days=38.71; preferred_time_of_day=21.62
+  milp: feasibility_rate=1.00, objective=3659.47, soft=3659.47, semesters=6.00, runtime=0.0284s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00; fewer_days_on_campus=126.00; minimize_gaps=0.00; preferred_days=39.06; preferred_time_of_day=22.41
+  simulated_annealing: feasibility_rate=1.00, objective=3663.53, soft=3663.53, semesters=6.00, runtime=0.0662s, unmet=0.00, hard_violations=0.00
+    preference_breakdown: completion_bonus=3400.00; empty_semester_penalty=-0.00; fastest_graduation=72.00; fewer_days_on_campus=135.00; minimize_gaps=0.00; preferred_days=38.71; preferred_time_of_day=21.62
+
+Aggregate Summary
+- firefly: feasibility_rate=0.571, avg_semesters_to_completion=2.857, avg_runtime=0.460, avg_soft_score=1380.920, avg_objective_score=923.777, avg_unmet_requirements=0.679, avg_hard_violations=0.000, avg_empty_semesters=0.036
+- genetic_algorithm: feasibility_rate=0.571, avg_semesters_to_completion=2.857, avg_runtime=0.326, avg_soft_score=1380.921, avg_objective_score=923.778, avg_unmet_requirements=0.679, avg_hard_violations=0.000, avg_empty_semesters=0.036
+- greedy: feasibility_rate=0.536, avg_semesters_to_completion=2.857, avg_runtime=0.000, avg_soft_score=1363.337, avg_objective_score=863.337, avg_unmet_requirements=0.750, avg_hard_violations=0.000, avg_empty_semesters=0.036
+- hybrid: feasibility_rate=0.571, avg_semesters_to_completion=2.857, avg_runtime=0.005, avg_soft_score=1380.661, avg_objective_score=923.518, avg_unmet_requirements=0.679, avg_hard_violations=0.000, avg_empty_semesters=0.036
+- micro_ga: feasibility_rate=0.571, avg_semesters_to_completion=2.857, avg_runtime=0.025, avg_soft_score=1380.780, avg_objective_score=923.637, avg_unmet_requirements=0.679, avg_hard_violations=0.000, avg_empty_semesters=0.036
+- milp: feasibility_rate=0.536, avg_semesters_to_completion=2.786, avg_runtime=0.025, avg_soft_score=1375.803, avg_objective_score=888.303, avg_unmet_requirements=0.714, avg_hard_violations=0.000, avg_empty_semesters=0.143
+- simulated_annealing: feasibility_rate=0.571, avg_semesters_to_completion=2.857, avg_runtime=0.025, avg_soft_score=1380.765, avg_objective_score=923.623, avg_unmet_requirements=0.679, avg_hard_violations=0.000, avg_empty_semesters=0.036
+
+Pairwise Comparison
+- firefly vs genetic_algorithm: 0 / 2 wins, ties=26
+- firefly vs greedy: 12 / 0 wins, ties=16
+- firefly vs hybrid: 8 / 0 wins, ties=20
+- firefly vs micro_ga: 3 / 0 wins, ties=25
+- firefly vs milp: 10 / 2 wins, ties=16
+- firefly vs simulated_annealing: 4 / 0 wins, ties=24
+- genetic_algorithm vs greedy: 12 / 0 wins, ties=16
+- genetic_algorithm vs hybrid: 8 / 0 wins, ties=20
+- genetic_algorithm vs micro_ga: 4 / 0 wins, ties=24
+- genetic_algorithm vs milp: 10 / 2 wins, ties=16
+- genetic_algorithm vs simulated_annealing: 4 / 0 wins, ties=24
+- greedy vs hybrid: 0 / 12 wins, ties=16
+- greedy vs micro_ga: 0 / 12 wins, ties=16
+- greedy vs milp: 6 / 4 wins, ties=18
+- greedy vs simulated_annealing: 0 / 12 wins, ties=16
+- hybrid vs micro_ga: 3 / 7 wins, ties=18
+- hybrid vs milp: 10 / 3 wins, ties=15
+- hybrid vs simulated_annealing: 3 / 6 wins, ties=19
+- micro_ga vs milp: 10 / 2 wins, ties=16
+- micro_ga vs simulated_annealing: 4 / 1 wins, ties=23
+- milp vs simulated_annealing: 2 / 10 wins, ties=16
+
+Family-Level Comparison
+- deterministic_greedy: objective=863.337, runtime=0.0001s, scenario_wins=0, scenario_ties=15
+- exact_milp: objective=888.303, runtime=0.0249s, scenario_wins=2, scenario_ties=16
+- metaheuristic_shared_decoder: objective=923.778, runtime=0.3263s, scenario_wins=10, scenario_ties=16

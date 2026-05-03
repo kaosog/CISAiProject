@@ -1,0 +1,7 @@
+Results Interpretation
+The revised experiment suite creates measurable separation across scheduling approach families.
+The strongest average objective quality in the current run is achieved by greedy, while greedy remains the fastest method by runtime.
+Greedy remains a defensible transparent baseline, but it loses objective quality on the denser tradeoff scenarios where section choice, campus-day clustering, and gap penalties interact.
+MILP behaves as a distinct exact baseline: it often returns structured solutions quickly, but its weighted formulation can prefer shorter completion patterns that are not always the highest-scoring soft-preference schedules.
+The stochastic search family still clusters on many high-choice scenarios because the methods share the same candidate representation and decoder; the strongest current evidence is at the approach-family level rather than between every individual metaheuristic.
+For the CIS 605 final report, the most defensible comparison is the triangulation of aggregate objective score, scenario-level win/tie counts, family-level summaries, and confidence intervals rather than a single average table.

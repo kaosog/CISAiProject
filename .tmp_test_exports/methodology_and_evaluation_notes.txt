@@ -1,0 +1,6 @@
+Methodology and Evaluation Notes
+Use the aggregate algorithm table as a descriptive benchmark summary, not as the only evidence for the results section.
+The statistical summary reports 95% confidence intervals over scenario-level mean objective scores. These intervals describe uncertainty across the constructed benchmark scenarios; they are not a substitute for multi-institution external validation.
+The family-level table is important because several stochastic methods share the same candidate encoding and decoder, which causes persistent ties among GA, micro-GA, firefly, and simulated annealing.
+The strongest defensible claim is that the refined benchmark separates exact optimization, greedy baseline behavior, and the broader metaheuristic family. Claims that one stochastic metaheuristic dominates another should be avoided unless the algorithm implementations are further diversified.
+Best family by mean objective in this run: deterministic_greedy (481.875).

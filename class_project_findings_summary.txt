@@ -1,0 +1,16 @@
+Class Project Findings Summary
+- Best aggregate feasibility: genetic_algorithm
+- Best aggregate runtime: greedy
+- Best aggregate objective quality: genetic_algorithm
+- Fastest average completion: milp
+- Evaluation note: confidence intervals are computed across scenario-level means and should be interpreted as benchmark-level evidence, not population-level inference from independent institutions.
+- Family deterministic_greedy: objective=863.337, runtime=0.0001s, scenario_wins=0, scenario_ties=15
+- Family exact_milp: objective=888.303, runtime=0.0249s, scenario_wins=2, scenario_ties=16
+- Family metaheuristic_shared_decoder: objective=923.778, runtime=0.3263s, scenario_wins=10, scenario_ties=16
+- greedy: feasibility=0.536, objective=863.337, runtime=0.0001s, semesters=2.857
+- genetic_algorithm: feasibility=0.571, objective=923.778, runtime=0.3263s, semesters=2.857
+- micro_ga: feasibility=0.571, objective=923.637, runtime=0.0253s, semesters=2.857
+- firefly: feasibility=0.571, objective=923.777, runtime=0.4596s, semesters=2.857
+- milp: feasibility=0.536, objective=888.303, runtime=0.0249s, semesters=2.786
+- hybrid: feasibility=0.571, objective=923.518, runtime=0.0055s, semesters=2.857
+- simulated_annealing: feasibility=0.571, objective=923.623, runtime=0.0248s, semesters=2.857

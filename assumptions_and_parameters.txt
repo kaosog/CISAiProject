@@ -1,0 +1,57 @@
+Assumptions
+- The workbook's 'Enrollment Report' is treated as the authoritative section/offering source.
+- The workbook's 'Required CS Split' is treated as the prototype's core degree requirement list.
+- Missing prerequisite data is supplied explicitly in configuration to support research experiments.
+- Rows without meeting times are treated as asynchronous and conflict-free unless a scenario overrides them.
+- When an enrollment term has both numeric and non-numeric section codes for the same required course, numeric sections are treated as the primary schedulable options.
+- The planning horizon is built from the student's starting term forward, alternating Spring and Fall.
+- Placeholder offerings in 'Required CS Split' are added only when a required course is absent from the original report for that term.
+- Scenario files may add documented synthetic section or term variants derived from workbook courses to create discriminating research cases.
+- The prototype remains student-centered: only the single student's degree progression is optimized, not institution-wide room or instructor assignment.
+
+Workbook Summary
+- Sheets: Enrollment Report, Required CS Split
+- Enrollment Report: 1806 rows x 15 cols | headers: subject, number, section, title, time_begin, time_end, days, date_begin, date_end, credit, enrolled
+- Required CS Split: 15 rows x 10 cols | headers: Subject, Nbr, Title, Credits, Found in Original Schedule, Assigned Term, Meeting Days, Time Begin, Time End, Notes
+- Enrollment Report uses a multi-row visual header; normalized section data begins at row 10 in the workbook.
+- Required CS Split includes placeholder fall offerings for some required courses that were absent in the original report.
+- Prerequisites are not present in the workbook and are supplied in planner.config.DEFAULT_PREREQUISITES.
+
+Algorithms
+- greedy: Literature-inspired baseline | Deterministic prerequisite-first rule-based planner.
+- genetic_algorithm: Literature-inspired | Standard population GA with crossover and mutation.
+- micro_ga: Literature-inspired | Small-population GA with restart behavior.
+- firefly: Literature-inspired | Firefly-style movement toward brighter candidate schedules.
+- milp: Literature-inspired exact method | PuLP MILP with hard constraints modeled explicitly.
+- hybrid: Literature-inspired hybrid | Greedy-seeded local search refinement.
+- simulated_annealing: Additional baseline beyond the literature set | Simulated annealing over the shared candidate representation.
+
+Scenarios
+- G1: Prerequisite Chain | tags=golden,prerequisite | trials=1
+- G2: Fall/Spring Dependency | tags=golden,term-availability | trials=1
+- G3: Section-Time Preference | tags=golden,preference,section | trials=1
+- G4: Near Graduation | tags=golden,near-graduation | trials=1
+- G5: Impossible Case | tags=golden,infeasible | trials=1
+- G6: Multiple Feasible Schedules | tags=golden,tradeoff | trials=5
+- G7: Fastest Graduation vs Time Preference | tags=golden,tradeoff,sensitivity | trials=5
+- G8: Fewer Campus Days vs Section Availability | tags=golden,tradeoff,days | trials=5
+- S1: Tight Credit Caps | tags=stress,credits | trials=5
+- S2: Heavy Prerequisite Chain | tags=stress,chain | trials=5
+- S3: Near-Infeasible Conflict Set | tags=stress,conflict | trials=5
+- S4: Balanced Workload vs Shortest Completion | tags=stress,tradeoff | trials=5
+- S5: Dense Section Portfolio | tags=stress,high-choice,tradeoff | trials=7
+- S6: Graduation Speed vs Compactness | tags=stress,high-choice,tradeoff | trials=7
+- S7: Day Clustering vs Gap Minimization | tags=stress,high-choice,gaps | trials=7
+- A1: Sensitivity: Weight Shift | tags=sensitivity,weights | trials=5
+- A2: Sensitivity: Credit Limit Shift | tags=sensitivity,credits | trials=5
+- A3: Sensitivity: Tighter Availability | tags=sensitivity,availability | trials=5
+- D1: Discriminating Local Choice Trap | tags=discriminating,greedy-trap,conflict | trials=13
+- D2: Discriminating Preference-Heavy Portfolio | tags=discriminating,preference-heavy,sensitivity | trials=13
+- D3: Discriminating Dense Conflict Portfolio | tags=discriminating,high-choice,stochastic | trials=17
+- F1: Full CSCI Major Horizon | tags=full-major,catalog,multi-semester,csci-only | trials=5
+- F2: Full CSCI Transfer Profile | tags=full-major,transfer,catalog,csci-only | trials=5
+- F3: Full CSCI Part-Time Profile | tags=full-major,part-time,catalog,csci-only | trials=5
+- F4: Full CSCI Evening Preference Profile | tags=full-major,evening,preference,csci-only | trials=5
+- F5: Full CSCI Tight-Credit Profile | tags=full-major,tight-credit,catalog,csci-only | trials=5
+- F6: Full CSCI Senior Completion Profile | tags=full-major,senior,near-completion,csci-only | trials=5
+- F7: Full CSCI Alternate Electives Profile | tags=full-major,alternate-electives,catalog,csci-only | trials=5
